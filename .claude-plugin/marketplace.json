@@ -1,0 +1,1 @@
+{"name":"switchboard","owner":{"name":"Switchboard"},"metadata":{"description":"Switchboard's own plugins"},"plugins":[{"name":"switchboard-approvals","source":"./switchboard-approvals","description":"Answer Claude Code permission prompts from Switchboard"}]}

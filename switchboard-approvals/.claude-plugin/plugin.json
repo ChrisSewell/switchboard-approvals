@@ -1,0 +1,1 @@
+{"name":"switchboard-approvals","version":"1.0.0","description":"Switchboard Approvals: answer permission prompts from Switchboard. Adds one PermissionRequest hook; the terminal prompt stays up.","author":{"name":"Switchboard"},"license":"MIT"}
