@@ -41,9 +41,12 @@ On the host, installing creates:
 - `~/.switchboard/claude-plugin/`: these files (when Switchboard adds the plugin)
 - `~/.switchboard/claude/req/` and `~/.switchboard/claude/ans/`: the request and answer
   files, folders `0700`, files `0600`. Each request is removed when its hook finishes; files
-  left by a hook that was killed stay until Switchboard sees their hook is gone.
+  left by a hook that was killed are removed by the next one.
 - Claude Code's own records: the plugin in `~/.claude/settings.json` (`enabledPlugins`) and
   under `~/.claude/plugins/`. Your other Claude Code settings stay as they are.
+
+The hook refuses to run (and gives no decision) if any of its folders is a symlink or belongs
+to another user.
 
 ## Install by hand
 
@@ -75,7 +78,8 @@ moved.
 
 | Tag | Used by | Changes |
 | --- | --- | --- |
-| [v1.0.0](https://github.com/ChrisSewell/switchboard-approvals/tree/v1.0.0) | Switchboard 0.16.0 and 0.17.0 | The first version. |
+| [v1.1.0](https://github.com/ChrisSewell/switchboard-approvals/tree/v1.1.0) | Switchboard 0.18.0 and later | Refuses symlinked folders or ones another user owns; removes files a killed hook left; checks the wait setting is a number; writes the request format in its own file; passes on no request over 1 MB. Replaces 1.0.0. |
+| [v1.0.0](https://github.com/ChrisSewell/switchboard-approvals/tree/v1.0.0) | Switchboard 0.16.0 and 0.17.0 | The first version. Superseded by 1.1.0, which adds the folder checks above; Switchboard offers the update. |
 
 ## License
 
